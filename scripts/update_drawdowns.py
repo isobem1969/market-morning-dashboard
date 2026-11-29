@@ -68,7 +68,7 @@ def extra_comparison(key):
 def main():
     path = ROOT / 'public/data/fund-drawdowns.json'
     output = json.loads(path.read_text()) if path.exists() else {}
-    for key in [*FUNDS, *EXTRA_FUNDS, 'schd', *AU_FUNDS, 'tqqq', 'soxl']:
+    for key in [*FUNDS, *EXTRA_FUNDS, 'schd', 'sbi_v_highdiv', *AU_FUNDS, 'tqqq', 'soxl']:
         try:
             if key in FUNDS:
                 code, name = FUNDS[key]
@@ -76,7 +76,7 @@ def main():
                 result = comparison_points([(p['date'],p['value']) for p in nav['history']], name,
                                            nav['sourceUrl'], nav['source'])
                 result['sourceAttempts'] = nav.get('sourceAttempts', [])
-            elif key in (*EXTRA_FUNDS, 'schd', *AU_FUNDS):
+            elif key in (*EXTRA_FUNDS, 'schd', 'sbi_v_highdiv', *AU_FUNDS):
                 nav = fund_history(key, history_limit=100000)
                 name = SOURCES[key][0]
                 result = comparison_points([(p['date'],p['value']) for p in nav['history']], name,
@@ -84,7 +84,7 @@ def main():
                 result['sourceAttempts'] = nav.get('sourceAttempts', [])
                 if key in AU_FUNDS:
                     result['distributionNote'] = nav['historyNote']
-                if key=='schd':
+                if key in ('schd', 'sbi_v_highdiv'):
                     result['distributionNote'] = '年4回決算型の公表基準価額。分配金再投資・受取分配金込みの損益ではありません。'
             else:
                 result = extra_comparison(key)
