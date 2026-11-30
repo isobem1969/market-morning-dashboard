@@ -61,13 +61,14 @@ export function fundTitle(id){
  const stacked={
   au_nasdaq_leverage:['auAMレバレッジNASDAQ100','為替ヘッジ無し'],
   au_nasdaq_triple:['auAMトリプル・NASDAQ100','為替ヘッジ無し'],
+  sbi_v_highdiv:['SBI・VYM','米国高配当株式','インデックス・ファンド','（年4回決算型）'],
   schd:['SBI・SCHD','（年4回決算型）'],
   allcountry_slim:['オルカン','eMAXIS Slim 全世界株式'],
   sp500_slim:['S&P500','eMAXIS Slim 米国株式'],
   tqqq:['TQQQ','プロシェアーズ・ウルトラプロQQQ'],
   soxl:['SOXL','Direxion デイリー半導体株ブル3倍ETF']
  }[id];
- if(stacked)return '<strong class="fund-title-main">'+esc(stacked[0])+'</strong><small class="title-detail fund-title-description">'+esc(stacked[1])+'</small>';
+ if(stacked)return '<strong class="fund-title-main">'+esc(stacked[0])+'</strong><small class="title-detail fund-title-description">'+stacked.slice(1).map(esc).join('<br>')+'</small>';
 
  const names={
   sox:['ニッセイ','SOX',''],
