@@ -5,6 +5,13 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '2,17,32,47 * * * *'
+    # 定期実行は混雑時に間引かれるため、各市場の終了直後にも専用の時刻を置く（UTC）
+    # 米国市場の終了後（日本時間 火〜土 05:23〜08:23）
+    - cron: '23 20,21,22,23 * * 1-5'
+    # 東京市場の終了後（日本時間 平日 15:53・16:53）
+    - cron: '53 6,7 * * 1-5'
+    # 投資信託の基準価額公表後（日本時間 平日 21:41・22:41）
+    - cron: '41 12,13 * * 1-5'
 permissions:
   contents: write
   pages: write
@@ -39,23 +46,6 @@ jobs:
           python scripts/update_heatmap.py
           python scripts/update_rsi.py
           python scripts/update_health_calendar.py
-      - name: Install browser test dependencies
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          npm install --no-save --ignore-scripts playwright@1.62.1
-          npx playwright install --with-deps chromium webkit
-      - name: Verify mobile display and interactions
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          node tests/browser.mjs
-          node tests/stocks-browser.mjs
-          node tests/research-browser.mjs
-          node tests/reference-browser.mjs
-      - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'workflow_dispatch'
-        with:
-          name: mobile-screenshots
-          path: screenshots
       - name: Save observations
         run: |
           git config user.name 'github-actions[bot]'
@@ -90,3 +80,34 @@ jobs:
           ref: ${{ github.sha }}
       - name: Verify published application assets
         run: python scripts/verify_public_release.py
+  # 手動実行時の画面テストは、データ保存・公開の後に別ジョブで行う（失敗しても更新は止めない）
+  browser-checks:
+    needs: deploy
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.62.1
+          npx playwright install --with-deps chromium webkit
+      - name: Verify mobile display and interactions
+        run: |
+          node tests/browser.mjs
+          node tests/stocks-browser.mjs
+          node tests/research-browser.mjs
+          node tests/reference-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-screenshots
+          path: screenshots
