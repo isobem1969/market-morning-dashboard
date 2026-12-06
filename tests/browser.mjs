@@ -70,7 +70,7 @@ try {
   }
   const data=JSON.parse(await fs.readFile('public/data/market.json','utf8'));
   const now=new Date().toISOString(),today=now.slice(0,10);
-  const fixture={...data,generatedAt:now,metrics:data.metrics.map(m=>({...m,asOf:today,status:'ok',lastSuccess:now,value:({vix:30,fear:20,vi:49.99}[m.id]??m.value??50)}))};
+  const fixture={...data,generatedAt:now,metrics:data.metrics.map(m=>{const value=({vix:30,fear:20,vi:49.99}[m.id]??m.value??50);return {...m,asOf:today,status:'ok',lastSuccess:now,value,history:[...(m.history||[]).filter(h=>h.date<today),{date:today,value}]};})};
   await page.route('**/data/market.json*',route=>route.fulfill({json:fixture}));
   await page.getByRole('button',{name:'ページを更新'}).click();
   await page.waitForFunction(()=>document.querySelector('#summary').textContent.includes('指定条件に到達'));
@@ -79,9 +79,9 @@ try {
   assert.equal(await page.locator('.vi-card').getAttribute('data-band'),'high');
   assert.equal((await page.locator('.vix-card:not(.fear-card):not(.vi-card)').getAttribute('class')).includes('alert'),true);
   for(const [value,band]of [[14.99,'calm'],[15,'normal'],[20,'watch'],[30,'fear'],[40,'panic']]){
-    fixture.metrics=fixture.metrics.map(m=>m.id==='vix'?{...m,value}:m);
+    fixture.metrics=fixture.metrics.map(m=>m.id==='vix'?{...m,value,history:[...m.history.slice(0,-1),{date:today,value}]}:m);
     await page.getByRole('button',{name:'ページを更新'}).click();
-    await page.waitForFunction(b=>document.querySelector('.vix-card:not(.fear-card):not(.vi-card)').dataset.band===b,band);
+    await page.waitForFunction(b=>document.querySelector('.vix-card:not(.fear-card):not(.vi-card)')?.dataset.band===b,band);
     assert.equal(await page.locator('.vix-card:not(.fear-card):not(.vi-card) .vix-legend .active').count(),1);
   }
   await page.locator('[data-vix-months="3"]').click();
@@ -91,7 +91,8 @@ try {
   assert.equal((await page.locator('article[aria-label="Fear & Greed"]').getAttribute('class')).includes('alert'),false);
   fixture.metrics=fixture.metrics.map(m=>({...m,status:'error'}));
   await page.getByRole('button',{name:'ページを更新'}).click();
-  await page.waitForFunction(()=>document.querySelector('#summary').textContent.includes('判定保留'));
+  // 直前のVIX=40は取得失敗後も保存値として条件に該当するため、仕様どおり「保存値・現在未確認」を表示する
+  await page.waitForFunction(()=>document.querySelector('#summary').textContent.includes('保存値を含む条件到達 · 現在未確認'));
   assert.equal(await page.locator('.card.alert').count(),0);
   assert.equal(await page.locator('.fear-card').getAttribute('data-band'),'unknown');
   assert.equal(await page.locator('.vi-card').getAttribute('data-band'),'unknown');
