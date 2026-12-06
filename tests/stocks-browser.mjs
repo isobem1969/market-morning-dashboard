@@ -24,7 +24,8 @@ try{
   await page.setViewportSize({width,height});await page.goto('http://127.0.0.1:8766/stocks.html');await page.waitForSelector('.stock-tile');
   assert.equal(await page.locator('.stock-tile').count(),14);
   assert.equal(await page.locator('.research-panel').count(),14);
-  assert.equal(await page.locator('.research-missing').count(),33);
+  // BRK.A追加（11/24）で、評価未登録の6項目が増えた
+  assert.equal(await page.locator('.research-missing').count(),39);
   const missing=page.locator('.stock-tile[data-symbol="AAPL"] .research-missing');
   for(const link of await missing.all()){
    assert.equal(await link.getAttribute('href'),'https://us.minkabu.jp/stocks/AAPL/researches');
@@ -50,14 +51,14 @@ try{
  const fixture={...saved,generatedAt:now,stocks:saved.stocks.map(s=>({...s,price:{...s.price,status:'ok',lastSuccess:now},japan:{status:'ok',lastSuccess:now,ratios:{per:{value:null},pbr:{value:5}},sentiment:{buy:60,hold:15,sell:25}}}))};
  await page.route('**/data/stocks.json?*',route=>route.fulfill({json:fixture}));
  await page.getByRole('button',{name:'更新を確認'}).click();
- await page.waitForFunction(()=>document.querySelector('.buy-label').textContent.includes('60.0'));
+ await page.waitForFunction(()=>document.querySelector('.buy-label')?.textContent.includes('60.0'));
  assert.equal(await aapl.locator('.gauge .buy').evaluate(el=>el.style.width),'60%');
  assert.equal(await aapl.locator('.gauge .sell').evaluate(el=>el.style.width),'25%');
  assert.equal(await aapl.locator('.gauge .sell').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(58, 153, 70)');
  assert.equal(await aapl.getByText('公表値なし',{exact:true}).count(),1);
  fixture.stocks=fixture.stocks.map(s=>({...s,price:{...s.price,status:'error'},japan:{...s.japan,status:'error',sentiment:null}}));
  await page.getByRole('button',{name:'更新を確認'}).click();
- await page.waitForFunction(()=>document.querySelector('.badge').textContent.includes('前回保存値'));
+ await page.waitForFunction(()=>document.querySelector('.badge')?.textContent.includes('前回保存値'));
  assert.equal(await aapl.locator('.gauge .buy').count(),0);
  await page.unrouteAll();await context.setOffline(true);await page.getByRole('button',{name:'更新を確認'}).click();
  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('通信できません'));
