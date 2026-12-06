@@ -74,7 +74,7 @@ function render(){
   const reading=scrollY>0?[...document.querySelectorAll('#cards>.card')].find(el=>{const r=el.getBoundingClientRect();return el.id&&r.bottom>0&&r.top<innerHeight;}):null;
   const readingId=reading?.id,readingTop=reading?.getBoundingClientRect().top;
   const ms=metrics(),now=Date.now();
-  const checkedQuality=m=>{const q=quality(m,now,data.generatedAt,offline);const issue=window.__morningHealthState?.issues?.find(i=>i.page===pageKey&&i.label===m.name&&i.item==='価格・グラフ');return issue?{usable:false,label:issue.reason}:q;};
+  const checkedQuality=m=>{const q=quality(m,now,data.generatedAt,offline);if(m.status==='manual')return q;const issue=window.__morningHealthState?.issues?.find(i=>i.page===pageKey&&i.label===m.name&&i.item==='価格・グラフ');return issue?{usable:false,label:issue.reason}:q;};
   const ov=overall(ms,now,data.generatedAt,offline,checkedQuality);
   if(!isFunds){
   $('.overview').className='overview '+ov.tone;
