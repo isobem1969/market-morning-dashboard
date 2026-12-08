@@ -24,6 +24,7 @@ SOURCES = {
     'nasdaq_ifree': ('iFreeNEXT NASDAQ100', '円 / 1万口', '大和アセット公式CSV', 'https://www.daiwa-am.co.jp/funds/detail/3373/detail_top.html'),
     'sp500_slim': ('eMAXIS Slim 米国株式（S&P500）', '円 / 1万口', '三菱UFJ銀行公表CSV', 'https://fs.bk.mufg.jp/webasp/mufg/fund/detail/m00355320.html'),
     'allcountry_slim': ('eMAXIS Slim 全世界株式（オルカン）', '円 / 1万口', '三菱UFJ銀行公表CSV', 'https://fs.bk.mufg.jp/webasp/mufg/fund/detail/m00355920.html'),
+    'nikkei_slim': ('eMAXIS Slim 国内株式（日経平均）', '円 / 1万口', '三菱UFJ銀行公表CSV', 'https://fs.bk.mufg.jp/webasp/mufg/fund/detail/m00355820.html'),
     'sbi_v_highdiv': ('SBI・V・米国高配当株式インデックス・ファンド（年4回決算型）', '円 / 1万口', 'SBI運用会社案内・Wealth Advisor', 'https://apl.wealthadvisor.jp/webasp/sbi_am/pc/basic/sa_2024013001.html'),
     'schd': ('SBI・SCHD（年4回決算型）', '円 / 1万口', 'SBI運用会社案内・Wealth Advisor', 'https://apl.wealthadvisor.jp/webasp/sbi_am/pc/basic/sa_2024122003.html'),
     'au_nasdaq_leverage': ('auAMレバレッジNASDAQ100為替ヘッジ無し', '円 / 1万口', 'auアセットマネジメント公式CSV', 'https://www.kddi-am.com/funds/4005/'),
@@ -79,6 +80,7 @@ FUND_BACKUPS = {
     'schd': ('8931224C', ('SBI', 'S・米国高配当株式ファンド', '年4回決算型'), '2024-12-20'),
     'sp500_slim': ('03311187', ('eMAXIS', 'S&P500'), '2018-07-03'),
     'allcountry_slim': ('0331418A', ('eMAXIS', 'オール・カントリー'), '2018-10-31'),
+    'nikkei_slim': ('03311182', ('eMAXIS', '日経平均'), '2018-02-02'),
     'au_nasdaq_leverage': ('AY311247', ('auAMレバレッジNASDAQ100為替ヘッジ無し',), '2024-07-26'),
     'au_nasdaq_triple': ('AY31226A', ('auAMトリプル・NASDAQ100為替ヘッジ無し',), '2026-10-15'),
 }
@@ -156,8 +158,8 @@ def fund_history(key, history_limit=800):
             return parse_fund_csv(fetch(f'https://www.daiwa-am.co.jp/funds/detail/csv_out.php?code={code}&type=1','cp932'),key,history_limit)
         if key=='sox':
             return parse_fund_csv(fetch('https://www.nam.co.jp/fundinfo/data/csv.php?fund_code=122309','cp932'),key,history_limit)
-        if key in ('sp500_slim','allcountry_slim'):
-            code = 'm00355320' if key=='sp500_slim' else 'm00355920'
+        if key in ('sp500_slim','allcountry_slim','nikkei_slim'):
+            code = {'sp500_slim':'m00355320','allcountry_slim':'m00355920','nikkei_slim':'m00355820'}[key]
             return parse_mufg_csv(fetch(f'https://fs.bk.mufg.jp/webasp/mufg/fund/detail/chart/csv/{code}.csv','cp932'),history_limit)
         code = {'nasdaq':'2026052101','schd':'2024122003','sbi_v_highdiv':'2024013001'}[key]
         nav = parse_wealthadvisor_xml(fetch(f'https://apl.wealthadvisor.jp/xml/chart/funddata/{code}.xml','cp932'),history_limit)
@@ -396,6 +398,7 @@ ADAPTERS = {
     'nasdaq_ifree': lambda: parse_fund_csv(fetch('https://www.daiwa-am.co.jp/funds/detail/csv_out.php?code=3373&type=1', 'cp932'), 'nasdaq_ifree'),
     'sp500_slim': lambda: parse_mufg_csv(fetch('https://fs.bk.mufg.jp/webasp/mufg/fund/detail/chart/csv/m00355320.csv', 'cp932')),
     'allcountry_slim': lambda: parse_mufg_csv(fetch('https://fs.bk.mufg.jp/webasp/mufg/fund/detail/chart/csv/m00355920.csv', 'cp932')),
+    'nikkei_slim': lambda: parse_mufg_csv(fetch('https://fs.bk.mufg.jp/webasp/mufg/fund/detail/chart/csv/m00355820.csv', 'cp932')),
     'schd': schd,
     'tqqq': tqqq_history,
     'soxl': soxl_history,
@@ -415,7 +418,7 @@ def merge_observation(key, observation, previous, now):
         raise ValueError('Source returned an older observation')
     points = {p['date']: p['value'] for p in previous.get('history', [])}
     points.update({p['date']: p['value'] for p in observation['history']})
-    history_limit = 800 if key in ('sox', 'fang', 'nasdaq', 'nasdaq_ifree', 'sp500_slim', 'allcountry_slim', 'schd', 'sbi_v_highdiv', *AU_FUNDS, 'tqqq', 'soxl', 'usd', 'brent') else 400 if key == 'vix' else 90
+    history_limit = 800 if key in ('sox', 'fang', 'nasdaq', 'nasdaq_ifree', 'sp500_slim', 'allcountry_slim', 'nikkei_slim', 'schd', 'sbi_v_highdiv', *AU_FUNDS, 'tqqq', 'soxl', 'usd', 'brent') else 400 if key == 'vix' else 90
     observation['history'] = [{'date': d, 'value': v} for d, v in sorted(points.items())[-history_limit:]]
     return {**observation, 'status': 'ok', 'lastSuccess': now.isoformat(), 'attemptedAt': now.isoformat(), 'error': None}
 
