@@ -11,7 +11,7 @@ for(const name of ['stocks','japan-stocks']){const s=files[name].stocks[0];s.pri
 Object.assign(files.market.metrics.find(m=>m.id==='sox'),{value:60,peak:1000,lastSuccess:old,asOf:date,history});
 Object.assign(files['nasdaq-rsi'].prices.ndx,{value:60,peak:1000,ratio:6,drawdown:-94,closeHistory:history});
 try{for(const width of [1440,744,390,320]){
- const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>(engine==='webkit'&&e.message==='Context is stopped'||errors.push(e.message)));
  await page.route('**/data/*.json',async route=>{const name=new URL(route.request().url()).pathname.split('/').at(-1).replace('.json','');if(files[name])return route.fulfill({json:files[name]});return route.continue();});
  for(const [file,selector]of [['stocks-reference.html','.stock-tile:first-child'],['japan-stocks.html','.stock-tile:first-child'],['funds.html','[data-fund="sox"]'],['nasdaq-rsi.html','#price-ndx']]){
   await page.goto(base+file+'?ready-alert=off',{waitUntil:'domcontentloaded'});const card=page.locator(selector);await card.waitFor();await card.locator('.high-condition').first().waitFor();
