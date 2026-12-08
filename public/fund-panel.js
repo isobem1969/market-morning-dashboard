@@ -2,6 +2,7 @@ import {highCondition,conditionMarkup} from './high-condition.js?v=selected-peri
 import {drawdownPanel} from './drawdown-panel.js?v=sbi-v-20261130-v1';
 import {valuePair,watchValuePairs} from './value-pair.js?v=green-arrow-20261008';
 export const FUND_META={
+ nikkei_slim:{name:'eMAXIS Slim 国内株式（日経平均）',code:'03311182',sourceLabel:'三菱UFJ銀行の公表値'},
  sox:{name:'ニッセイSOX',code:'29314233'},
  fang:{name:'iFreeNEXT FANG＋',code:'04311181'},
  nasdaq:{name:'SBI NASDAQ100',code:'89311265'},
@@ -64,6 +65,7 @@ export function fundTitle(id){
   sbi_v_highdiv:['SBI・VYM','米国高配当株式','インデックス・ファンド','（年4回決算型）'],
   schd:['SBI・SCHD','（年4回決算型）'],
   allcountry_slim:['オルカン','eMAXIS Slim 全世界株式'],
+  nikkei_slim:['日経平均','eMAXIS Slim 国内株式'],
   sp500_slim:['S&P500','eMAXIS Slim 米国株式'],
   tqqq:['TQQQ','プロシェアーズ・ウルトラプロQQQ'],
   soxl:['SOXL','Direxion デイリー半導体株ブル3倍ETF']
