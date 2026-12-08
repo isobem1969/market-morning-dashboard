@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'scripts'))
 from update_japan_stocks import TOKYO, parse_ratios, collect, parse_ifis_research, collect_japan_research
-from update_stocks import price_observation, parse_research, high_observation
+from update_stocks import price_observation, session_daily_points, parse_research, high_observation
 
 class JapanStockTests(unittest.TestCase):
     def test_ratios_use_forecast_per_and_actual_pbr_without_vip_placeholder(self):
@@ -29,6 +29,22 @@ class JapanStockTests(unittest.TestCase):
         self.assertEqual(value['sessionDate'], '2026-11-18')
         self.assertEqual(value['change'], 4)
         self.assertTrue(value['marketOpen'])
+
+    def test_session_dropped_from_daily_after_midnight_is_rebuilt_from_intraday(self):
+        stamp = lambda s: int(dt.datetime.fromisoformat(s).timestamp())
+        daily = {'timestamp': [stamp('2026-12-04T00:00:00+00:00'), stamp('2026-12-07T00:00:00+00:00')],
+                 'indicators': {'quote': [{'close': [3169, 3127], 'high': [3200, 3233], 'volume': [1, 2]}]}}
+        bars = ['2026-12-08T00:00:00+00:00', '2026-12-08T03:00:00+00:00', '2026-12-08T06:25:00+00:00']
+        intraday = {'meta': {'currentTradingPeriod': {'regular': {'start': stamp('2026-12-09T00:00:00+00:00'), 'end': stamp('2026-12-09T06:30:00+00:00')}}},
+                    'timestamp': [stamp(t) for t in bars],
+                    'indicators': {'quote': [{'close': [3200, 3400, 3362], 'high': [3210, 3420, 3370], 'volume': [5, 6, 7]}]}}
+        now = dt.datetime.fromisoformat('2026-12-08T15:31:00+00:00')  # 00:31 on 12/09 in Tokyo
+        value = price_observation(daily, intraday, now, TOKYO)
+        self.assertEqual((value['sessionDate'], value['value'], value['change']), ('2026-12-08', 3362, 235))
+        rows = session_daily_points(daily, intraday, now, TOKYO)
+        self.assertEqual((rows[-1]['value'], rows[-1]['high'], rows[-1]['volume']), (3362, 3420, 18))
+        # While that session is still today in Tokyo, the daily series is left as Yahoo sent it.
+        self.assertEqual(len(session_daily_points(daily, intraday, dt.datetime.fromisoformat('2026-12-08T07:00:00+00:00'), TOKYO)), 2)
 
     def test_full_history_highs_use_tokyo_record_dates(self):
         stamp = int(dt.datetime(2026, 11, 18, 0, 0, tzinfo=dt.timezone.utc).timestamp())
