@@ -14,6 +14,12 @@ function fixture(){
 test('closed markets retain the latest session without a weekend false alert',()=>{
  assert.equal(dataHealth(fixture(),calendar,now).kind,'ready');assert.equal(expectedDates(calendar,now).jpFund,day);
 });
+test('an in-session NASDAQ100 price is judged by its quote time, not by its trading date',()=>{
+ const data=fixture(),p=data.rsi.prices.ndx;Object.assign(p,{marketOpen:true,quoteTime:new Date(now-10*60000).toISOString()});
+ assert.ok(!dataHealth(data,calendar,now).issues.some(i=>i.label==='NASDAQ100'&&i.reason.includes('45分')));
+ p.quoteTime=new Date(now-60*60000).toISOString();
+ assert.ok(dataHealth(data,calendar,now).issues.some(i=>i.label==='NASDAQ100'&&i.reason.includes('45分')));
+});
 test('an HTTP-success snapshot with a failed field is red, even if its page rendered',()=>{
  const data=fixture(),m=data.market.metrics.find(m=>m.id==='fang');m.status='error';m.error='403 Forbidden';
  const state=dataHealth(data,calendar,now);assert.equal(state.kind,'error');assert.ok(state.issues.some(i=>i.label==='fang'&&i.reason.includes('403')));assert.match(healthMarkup(state),/fang/);
