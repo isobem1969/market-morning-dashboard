@@ -57,6 +57,16 @@ class SourceFallbackTests(unittest.TestCase):
         self.assertIn('AAPL',yahoo_fetch(reader,'https://query1.finance.yahoo.com/v8/finance/chart/AAPL?interval=1d'))
         self.assertEqual(seen[1],'https://query2.finance.yahoo.com/v8/finance/chart/AAPL?interval=1d')
 
+    def test_yahoo_usd_jpy_accepts_either_name_but_rejects_other_symbols(self):
+        url='https://query1.finance.yahoo.com/v8/finance/chart/USDJPY%3DX?range=2y&interval=1d'
+        for answered in ['USDJPY=X','JPY=X']:
+            body=json.dumps({'chart':{'result':[{'meta':{'symbol':answered}}]}})
+            self.assertEqual(yahoo_fetch(lambda u:body,url),body)
+        wrong=json.dumps({'chart':{'result':[{'meta':{'symbol':'EURJPY=X'}}]}})
+        with self.assertRaises(SourcesUnavailable) as caught:
+            yahoo_fetch(lambda u:wrong,url)
+        self.assertIn('EURJPY=X',str(caught.exception))
+
     def test_new_japan_html_records_unpublished_without_accepting_masked_or_wrong_issuer(self):
         text='<link rel="canonical" href="https://finance.yahoo.co.jp/quote/AAPL">'
         for name,value in [('PER','---'),('PBR','44.43')]:
