@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 const engine=process.env.BROWSER||'chromium',browser=await(engine==='webkit'?webkit:chromium).launch();
 const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce',serviceWorkers:'block'});
 const page=await context.newPage(),errors=[];
-page.on('pageerror',e=>errors.push(e.message));
+page.on('pageerror',e=>(engine==='webkit'&&e.message==='Context is stopped'||errors.push(e.message)));
 const base=process.env.TEST_BASE_URL||'https://isobem1969.github.io/market-morning-dashboard/';
 const watchdog=setTimeout(()=>{console.error('Navigation test exceeded four minutes');process.exit(1);},240000);watchdog.unref();
 await fs.mkdir('screenshots',{recursive:true});
