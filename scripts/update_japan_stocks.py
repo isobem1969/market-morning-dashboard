@@ -6,7 +6,7 @@ import json
 import re
 from zoneinfo import ZoneInfo
 from update_data import fetch
-from update_stocks import (ROOT, UTC, chart, points, price_observation, collect_highs,
+from update_stocks import (ROOT, UTC, chart, points, price_observation, session_daily_points, collect_highs,
                            collect_research, collect_ratios, ratio_as_of, number, section)
 from source_support import choose_sources, expected_date
 
@@ -100,7 +100,7 @@ def collect(symbol, name, old, now):
             if result['meta'].get('currency') != 'JPY' or result['meta'].get('exchangeTimezoneName') != 'Asia/Tokyo':
                 raise ValueError('Japanese quote currency/timezone mismatch')
         return {**price_observation(daily, intraday, now, TOKYO), 'timeZone': 'Asia/Tokyo',
-                'daily': points(daily), 'intraday': points(intraday)}
+                'daily': session_daily_points(daily, intraday, now, TOKYO), 'intraday': points(intraday)}
     def highs():
         result = collect_highs(symbol, now, TOKYO)
         # Archive availability alone does not verify these issuers' original listing dates.
