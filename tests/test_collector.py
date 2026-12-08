@@ -47,7 +47,7 @@ class CollectorTest(unittest.TestCase):
         points=[((dt.date(2023,1,1)+dt.timedelta(days=i)).isoformat(),10000+i) for i in range(900)]
         text='日付,基準価額\n'+''.join(d+','+str(v)+'\n' for d,v in points)
         result=c.parse_mufg_csv(text)
-        for key in ('sp500_slim','allcountry_slim'):
+        for key in ('sp500_slim','allcountry_slim','nikkei_slim'):
             merged=c.merge_observation(key,result,{},dt.datetime(2026,10,20,tzinfo=c.UTC))
             self.assertEqual(len(merged['history']),800)
             with patch.dict(c.ADAPTERS,{key:lambda: (_ for _ in ()).throw(ValueError('blocked'))}):
