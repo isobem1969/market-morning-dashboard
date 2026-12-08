@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      source:
+        description: '実行のきっかけ（timer は外部タイマーからの定期実行で、画面テストを省く）'
+        required: false
+        default: manual
   schedule:
     - cron: '2,17,32,47 * * * *'
     # 定期実行は混雑時に間引かれるため、各市場の終了直後にも専用の時刻を置く（UTC）
@@ -83,7 +88,7 @@ jobs:
   # 手動実行時の画面テストは、データ保存・公開の後に別ジョブで行う（失敗しても更新は止めない）
   browser-checks:
     needs: deploy
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.source != 'timer'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
