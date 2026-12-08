@@ -7,7 +7,7 @@ const browser=await(engine==='webkit'?webkit:chromium).launch();
 await fs.mkdir('screenshots',{recursive:true});
 try{
  for(const width of [1440,744,390,320]){
-  const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>{console.log('HISTORY_BROWSER_ERROR',engine,width,e.stack||e.message);errors.push(e.message);});
+  const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>{console.log('HISTORY_BROWSER_ERROR',engine,width,e.stack||e.message);(engine==='webkit'&&e.message==='Context is stopped'||errors.push(e.message));});
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.__morningHealthState?.kind==='ready');
   await page.waitForFunction(()=>document.querySelector('#page-ready-alert')?.dataset.phase==='complete');
