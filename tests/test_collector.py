@@ -13,7 +13,7 @@ class CollectorTest(unittest.TestCase):
         first=dt.datetime(2024,10,7,tzinfo=c.UTC)
         times=[int((first+dt.timedelta(days=i)).timestamp()) for i in range(730)]
         obj={'chart':{'result':[{'meta':{'exchangeTimezoneName':'UTC','regularMarketTime':times[-1],'regularMarketPrice':160},'timestamp':times,'indicators':{'quote':[{'close':[100+i*.01 for i in range(730)]}]}}]}}
-        for key,symbol in [('usd','JPY=X'),('brent','BZ=F')]:
+        for key,symbol in [('usd','USDJPY=X'),('brent','BZ=F')]:
             obj['chart']['result'][0]['meta']['symbol']=symbol
             with patch.object(c,'fetch',return_value=c.json.dumps(obj)) as fetch:
                 result=c.yahoo(symbol)
