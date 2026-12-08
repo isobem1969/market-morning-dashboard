@@ -10,7 +10,7 @@ try{
   const files=structuredClone(original),stamp=new Date().toISOString(),day=files.market.metrics[0].history.at(-1).date;
   for(const f of ['stocks','japan-stocks']){files[f].generatedAt=stamp;for(const s of files[f].stocks){for(const key of ['price','highs','japan','research']){s[key].status='ok';s[key].error=null;s[key].lastSuccess=stamp;}s.japan.asOf=day;}}
   files.market.generatedAt=stamp;for(const m of files.market.metrics){m.status='ok';m.error=null;m.lastSuccess=stamp;}
-  for(const id of ['tqqq','soxl']){const m=files.market.metrics.find(m=>m.id===id);Object.assign(m,{value:60,peak:100,asOf:day,change:-40,changePct:-40,history:[{date:day.slice(0,4)+'-06-01',value:100},{date:day,value:60}]});}
+  for(const id of ['tqqq','soxl']){const m=files.market.metrics.find(m=>m.id===id);Object.assign(m,{value:60,peak:100,asOf:day,change:-40,changePct:-40,history:[{date:new Date(Date.parse(day)-30*864e5).toISOString().slice(0,10),value:100},{date:day,value:60}]});}
   for(const d of Object.values(files['fund-drawdowns'])){d.error=null;d.lastSuccess=stamp;}
   files['nasdaq-rsi'].generatedAt=stamp;for(const s of files.heatmap.stocks)s.lastSuccess=stamp;
   const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('ETF_PAGE_ERROR',e.stack||e.message);});let fail=false;
