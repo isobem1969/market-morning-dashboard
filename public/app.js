@@ -60,18 +60,29 @@ function jumpToPanel(hash){
   if(!hash.startsWith('#metric-')||![...FUND_IDS,'usd','vix','fear','vi','brent'].includes(hash.slice(8)))return;
   const panel=document.getElementById(hash.slice(1));
   if(!panel){pendingPanelHash=hash;return;}
-  pendingPanelHash='';
+  pendingPanelHash='';keepId=null;
   requestAnimationFrame(()=>{
     panel.scrollIntoView({block:'start',behavior:'instant'});
     panel.focus({preventScroll:true});
   });
 }
+// 読んでいたパネルの位置を、描き直しのあと少しの間保つ（Safariは自動で保たないため。操作したら止める）
+let keepId=null,keepTop=0,keepUntil=0;
+function keepReading(){
+  if(!keepId||Date.now()>keepUntil||document.hidden){keepId=null;return;}
+  const panel=document.getElementById(keepId);if(!panel)return;
+  const diff=panel.getBoundingClientRect().top-keepTop;
+  if(Math.abs(diff)>=1)try{scrollBy({top:diff,behavior:'instant'});}catch{keepId=null;}
+}
+for(const type of ['wheel','touchstart','pointerdown','keydown','pagehide','beforeunload'])addEventListener(type,()=>{keepId=null;},{passive:true});
+if('ResizeObserver' in window)new ResizeObserver(()=>{if(keepId)requestAnimationFrame(keepReading);}).observe(document.body);
 window.addEventListener('hashchange',()=>jumpToPanel(location.hash));
 window.addEventListener('morning-data-health',()=>{if(data)render();});
 window.addEventListener('morning-panel-jump',e=>jumpToPanel(e.detail));
 function render(){
   if(!data)return;
-  const reading=scrollY>0?[...document.querySelectorAll('#cards>.card')].find(el=>{const r=el.getBoundingClientRect();return el.id&&r.bottom>0&&r.top<innerHeight;}):null;
+  const onScreen=scrollY>0?[...document.querySelectorAll('#cards>.card')].filter(el=>{const r=el.getBoundingClientRect();return el.id&&r.bottom>0&&r.top<innerHeight;}):[];
+  const reading=onScreen.find(el=>el.getBoundingClientRect().top>=0)||onScreen[0]||null;
   const readingId=reading?.id,readingTop=reading?.getBoundingClientRect().top;
   const ms=metrics(),now=Date.now();
   const checkedQuality=m=>{const q=quality(m,now,data.generatedAt,offline);if(m.status==='manual')return q;const issue=window.__morningHealthState?.issues?.find(i=>i.page===pageKey&&i.label===m.name&&i.item==='価格・グラフ');return issue?{usable:false,label:issue.reason}:q;};
@@ -110,8 +121,9 @@ function render(){
     const panel=document.querySelector(`[data-fund="${id}"],[data-metric="${id}"]`);
     if(panel){panel.id='metric-'+id;panel.tabIndex=-1;panel.style.scrollMarginTop='20px';}
   }
+  const jumping=!!pendingPanelHash;
   if(pendingPanelHash)jumpToPanel(pendingPanelHash);
-  if(readingId){const panel=document.getElementById(readingId);if(panel)scrollBy({top:panel.getBoundingClientRect().top-readingTop,behavior:'instant'});}
+  if(readingId&&!jumping){keepId=readingId;keepTop=readingTop;keepUntil=Date.now()+1500;keepReading();}
   (window.__morningRenderState||(window.__morningRenderState={}))[pageKey]={generatedAt:data.generatedAt};
 }
 async function refresh(){
