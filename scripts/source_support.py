@@ -62,6 +62,10 @@ def choose_sources(candidates, minimum_date=None):
     raise SourcesUnavailable(attempts)
 
 
+# Yahoo answers the same USD/JPY chart under either name, depending on the host.
+YAHOO_SYMBOL_ALIASES={'JPY=X':{'USDJPY=X'},'USDJPY=X':{'JPY=X'}}
+
+
 def yahoo_fetch(reader, url):
     """Two public Yahoo chart hosts; never change issuer or valuation basis."""
     from urllib.parse import unquote, urlparse
@@ -71,8 +75,9 @@ def yahoo_fetch(reader, url):
             text=reader(candidate)
             result=json.loads(text).get('chart',{}).get('result')
             symbol=unquote(urlparse(candidate).path.rsplit('/',1)[-1])
-            if not result or result[0].get('meta',{}).get('symbol')!=symbol:
-                raise ValueError('Yahoo chart identity/response mismatch')
+            answered=result[0].get('meta',{}).get('symbol') if result else None
+            if answered!=symbol and answered not in YAHOO_SYMBOL_ALIASES.get(symbol,()):
+                raise ValueError(f'Yahoo chart identity/response mismatch: {answered}')
             return text
         except Exception as exc:
             attempts.append({'name':'Yahoo Finance','url':candidate,'status':'error',
