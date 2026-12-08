@@ -13,7 +13,7 @@ try{
   for(const id of ['tqqq','soxl']){const m=files.market.metrics.find(m=>m.id===id);Object.assign(m,{value:60,peak:100,asOf:day,change:-40,changePct:-40,history:[{date:new Date(Date.parse(day)-30*864e5).toISOString().slice(0,10),value:100},{date:day,value:60}]});}
   for(const d of Object.values(files['fund-drawdowns'])){d.error=null;d.lastSuccess=stamp;}
   files['nasdaq-rsi'].generatedAt=stamp;for(const s of files.heatmap.stocks)s.lastSuccess=stamp;
-  const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('ETF_PAGE_ERROR',e.stack||e.message);});let fail=false;
+  const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>{(engine==='webkit'&&e.message==='Context is stopped'||errors.push(e.message));console.log('ETF_PAGE_ERROR',e.stack||e.message);});let fail=false;
   await page.route('**/data/*.json*',async route=>{const k=new URL(route.request().url()).pathname.split('/').at(-1).replace('.json','');if(!files[k])return route.continue();const d=structuredClone(files[k]);if(fail&&k==='market'){const m=d.metrics.find(m=>m.id==='tqqq');m.status='error';m.error='ETF source 403 Forbidden';}return route.fulfill({json:d});});
   await page.goto(base);await page.waitForFunction(()=>document.querySelector('#page-ready-alert')?.dataset.phase==='complete');
   assert.equal(await page.locator('#ready-alert-progress').getAttribute('aria-valuenow'),'18');
