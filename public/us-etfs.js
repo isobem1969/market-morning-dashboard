@@ -15,8 +15,8 @@ export function mountUsEtfs(host,{datetime,onChange=()=>{}}){
  const overview=()=>rangeOverviewState(metrics(),ranges,checkedQuality);
  let alignId=null,alignUntil=0;
  function align(){
-  if(!alignId||Date.now()>alignUntil){alignId=null;return;}
-  document.getElementById('metric-'+alignId)?.scrollIntoView({block:'start',behavior:'instant'});
+  if(!alignId||Date.now()>alignUntil||document.hidden){alignId=null;return;}
+  try{document.getElementById('metric-'+alignId)?.scrollIntoView({block:'start',behavior:'instant'});}catch{alignId=null;}
  }
  function jump(){
   const id=/^#(?:metric-|stock-)(tqqq|soxl)$/i.exec(location.hash)?.[1]?.toLowerCase();if(!id)return;
@@ -25,7 +25,8 @@ export function mountUsEtfs(host,{datetime,onChange=()=>{}}){
   alignId=id;alignUntil=Date.now()+6000;
   requestAnimationFrame(()=>{el.scrollIntoView({block:'start',behavior:'instant'});el.focus({preventScroll:true});});
  }
- for(const type of ['wheel','touchstart','pointerdown','keydown'])addEventListener(type,()=>{alignId=null;},{passive:true});
+ // ページを離れるときや操作したときは合わせ直しをやめる（Safariで閉じかけのページを動かすとエラーになるため）
+ for(const type of ['wheel','touchstart','pointerdown','keydown','pagehide','beforeunload'])addEventListener(type,()=>{alignId=null;},{passive:true});
  if('ResizeObserver' in window)new ResizeObserver(()=>{if(alignId)requestAnimationFrame(align);}).observe(document.body);
  addEventListener('scroll',()=>{if(alignId)requestAnimationFrame(align);},{passive:true});
  let jumpPending=!!location.hash;
