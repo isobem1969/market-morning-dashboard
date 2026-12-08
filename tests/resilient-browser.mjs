@@ -12,7 +12,7 @@ try{
   for(const m of files.market.metrics){m.lastSuccess=stamp;m.status='ok';m.error=null;if(m.asOf.slice(0,10)<day){m.asOf=day;m.history.at(-1).date=day;}}
   for(const d of Object.values(files['fund-drawdowns'])){d.lastSuccess=stamp;d.error=null;d.asOf=day;d.years[d.currentYear].at(-1).date=day;}
   files['nasdaq-rsi'].generatedAt=stamp;for(const s of files.heatmap.stocks)s.lastSuccess=stamp;
-  const sox=files.market.metrics.find(m=>m.id==='sox');sox.value=60;sox.peak=1000;sox.asOf=day;sox.history=[{date:day.slice(0,4)+'-06-01',value:100},{date:day,value:60}];
+  const sox=files.market.metrics.find(m=>m.id==='sox');sox.value=60;sox.peak=1000;sox.asOf=day;sox.history=[{date:new Date(Date.parse(day)-30*864e5).toISOString().slice(0,10),value:100},{date:day,value:60}];
   sox.sourceAttempts=[{status:'error',error:'403'},{status:'ok'}];
   let fail=false;
   const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
