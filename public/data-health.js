@@ -72,7 +72,7 @@ export function dataHealth(snapshots,calendar,now=Date.now(),states={}){
  }
  if(!missing('rsi','rsi')){
   const r=snapshots.rsi;check('rsi','NASDAQ100','週足RSI',{...r,lastSuccess:r.generatedAt,asOf:r.prices?.ndx?.asOf},'usDaily','',!finite(r.confirmed?.rsi)?['確定RSIが未取得です']:[]);
-  for(const [key,label]of [['ndx','NASDAQ100'],['tqqq','TQQQ'],['soxl','SOXL']]){const p=r.prices?.[key]||{},extra=[];if(!finite(p.value)||p.closeHistory?.at(-1)?.date!==p.asOf)extra.push('価格比較用の履歴が最新公表日まで揃っていません');check('rsi',label,'価格・履歴',{...p,status:r.status,lastSuccess:r.generatedAt,error:r.error},'usPrice','#price-'+key,extra);}
+  for(const [key,label]of [['ndx','NASDAQ100'],['tqqq','TQQQ'],['soxl','SOXL']]){const p=r.prices?.[key]||{},extra=[];if(!finite(p.value)||p.closeHistory?.at(-1)?.date!==p.asOf)extra.push('価格比較用の履歴が最新公表日まで揃っていません');check('rsi',label,'価格・履歴',{...p,sessionDate:p.asOf,asOf:p.marketOpen?p.quoteTime:p.asOf,status:r.status,lastSuccess:r.generatedAt,error:r.error},'usPrice','#price-'+key,extra);}
  }
  return {kind:issues.length?'error':pending.length?'loading':'ready',issues,pending:[...new Set(pending)],unpublished,checkedAt:now};
 }
