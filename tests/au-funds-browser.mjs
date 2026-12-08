@@ -46,7 +46,8 @@ try{
    await page.screenshot({path:`screenshots/au-funds-${engine}-${width}-${id}.png`});
   }
   const triple=page.locator('#metric-'+ids[1]);
-  assert.match(await triple.locator('.drawdown-panel').innerText(),/2026-10-15〜2026-11-20/);
+  const tripleDays=original['fund-drawdowns'][ids[1]].years[original['fund-drawdowns'][ids[1]].currentYear];
+  assert.ok((await triple.locator('.drawdown-panel').innerText()).includes(tripleDays[0].date+'〜'+tripleDays.at(-1).date),'drawdown range follows the saved data');
   assert.equal((await triple.locator('[data-ma="75"]').getAttribute('d')).trim(),'');
   await page.locator('#funds-overview a[href="#metric-'+ids[1]+'"]').click();
   await page.waitForFunction(id=>Math.abs(document.getElementById('metric-'+id).getBoundingClientRect().top-20)<3,ids[1]);
