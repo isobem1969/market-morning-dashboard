@@ -46,4 +46,6 @@ class RsiTests(unittest.TestCase):
   self.assertEqual(active['closeHistory'][-1],{'date':'2026-11-20','value':55})
   self.assertEqual(len(active['closeHistory']),3)
   self.assertEqual(active['value'],55)
+  self.assertEqual(active['quoteTime'],dt.datetime(2026,11,20,15,30,tzinfo=UTC).isoformat())
+  self.assertIsNone(p['quoteTime'])
 if __name__=='__main__':unittest.main()
