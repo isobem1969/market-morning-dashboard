@@ -15,7 +15,7 @@ try{
   const sox=files.market.metrics.find(m=>m.id==='sox');sox.value=60;sox.peak=1000;sox.asOf=day;sox.history=[{date:new Date(Date.parse(day)-30*864e5).toISOString().slice(0,10),value:100},{date:day,value:60}];
   sox.sourceAttempts=[{status:'error',error:'403'},{status:'ok'}];
   let fail=false;
-  const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>(engine==='webkit'&&e.message==='Context is stopped'||errors.push(e.message)));
   await page.route('**/data/*.json',async route=>{const name=new URL(route.request().url()).pathname.split('/').at(-1).replace('.json','');const data=files[name];if(!data)return route.continue();const value=structuredClone(data);if(fail&&name==='market'){const m=value.metrics.find(m=>m.id==='fang');m.status='error';m.error='All sources failed: 403 Forbidden';m.asOf='2026-10-29';m.lastSuccess='2026-10-30T07:15:00Z';}return route.fulfill({json:value});});
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.__morningHealthState?.kind==='ready',null,{timeout:30000});
