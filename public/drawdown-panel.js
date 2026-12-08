@@ -1,7 +1,7 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>Number(v).toFixed(2)+'%';
 export function drawdownPanel(m){
- if(!['fang','nasdaq','nasdaq_ifree','sp500_slim','allcountry_slim','schd','sbi_v_highdiv','au_nasdaq_leverage','au_nasdaq_triple','tqqq','soxl'].includes(m.id))return '';
+ if(!['nikkei_slim','fang','nasdaq','nasdaq_ifree','sp500_slim','allcountry_slim','schd','sbi_v_highdiv','au_nasdaq_leverage','au_nasdaq_triple','tqqq','soxl'].includes(m.id))return '';
  const d=m.drawdown;
  if(!d)return '<section class="drawdown-panel"><h4>最高値からの下落と回復</h4><p>比較データを読み込めませんでした。「更新を確認」で再取得できます。</p></section>';
  const pairs=[{year:d.currentYear-1,color:'#21617c'},{year:d.currentYear,color:'#ed7a19'}].filter(p=>d.years[p.year]?.length);
