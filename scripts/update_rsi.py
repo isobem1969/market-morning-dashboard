@@ -96,6 +96,8 @@ def price(meta, rows, now):
     peak=max(p['value'] for p in completed+[current])
     previous=completed[-1] if active else completed[-2]
     return {'value':current['value'],'previous':previous['value'],'asOf':current['date'],
+            # The trading-day date alone cannot show whether an in-session price is still being refreshed.
+            'quoteTime':dt.datetime.fromtimestamp(meta['regularMarketTime'],UTC).isoformat() if active else None,
             'marketOpen':active,'peak':peak,'ratio':current['value']/peak*100,
             'drawdown':(current['value']/peak-1)*100,'historyStart':rows[0]['date'],
             'peakLabel':'取得期間の最高終値（分割調整済み）',
