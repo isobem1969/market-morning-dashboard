@@ -171,12 +171,32 @@ def points(result):
                                  'volume': volume if volume is not None and volume >= 0 else None}
     return [clean[t] for t in sorted(clean)]
 
+def session_daily_points(daily, intraday, now, timezone=NY):
+    """Daily closes, adding the last finished session from 5-minute bars when Yahoo's daily series dropped it."""
+    rows = points(daily)
+    try:
+        bars = points(intraday)
+    except (KeyError, IndexError, TypeError):
+        return rows
+    if not rows or not bars:
+        return rows
+    day = lambda stamp: dt.datetime.fromtimestamp(stamp, timezone).date()
+    last = day(bars[-1]['time'])
+    # Only a past session (before the market's local today) counts as finished here.
+    if last <= day(rows[-1]['time']) or last >= now.astimezone(timezone).date():
+        return rows
+    session = [p for p in bars if day(p['time']) == last]
+    highs = [p['high'] for p in session if p.get('high')]
+    volumes = [p['volume'] for p in session if p.get('volume') is not None]
+    return rows + [{'time': session[0]['time'], 'value': session[-1]['value'],
+                    'high': max(highs) if highs else None, 'volume': sum(volumes) if volumes else None}]
+
 def price_observation(daily, intraday, now, timezone=NY):
     meta = intraday['meta']
     period = meta['currentTradingPeriod']['regular']
     epoch = now.timestamp()
     active = period['start'] <= epoch < period['end']
-    daily_points = points(daily)
+    daily_points = session_daily_points(daily, intraday, now, timezone)
     if not daily_points:
         raise ValueError('No daily closes')
     today = now.astimezone(timezone).date()
@@ -325,7 +345,7 @@ def collect(symbol, name, old, now):
                 for key, values in quotes.items():
                     quotes[key] = [values[i] for i in indices]
         return {**price_observation(daily, intraday, now),
-                'daily': points(daily), 'intraday': points(intraday)}
+                'daily': session_daily_points(daily, intraday, now), 'intraday': points(intraday)}
     return {**base, 'price': section(prices, old.get('price', {}), now),
             'highs': section(lambda: collect_highs(symbol, now), old.get('highs', {}), now),
             'japan': section(lambda: collect_ratios(symbol), old.get('japan', {}), now),
