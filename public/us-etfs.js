@@ -13,10 +13,21 @@ export function mountUsEtfs(host,{datetime,onChange=()=>{}}){
  const metrics=()=>etfMetrics(market,drawdowns);
  const checkedQuality=m=>{const q=quality(m,Date.now(),market?.generatedAt,offline);const issue=window.__morningHealthState?.issues?.find(i=>i.page==='stocks'&&i.label===m.name&&i.item==='価格・グラフ');return issue?{usable:false,label:issue.reason}:q;};
  const overview=()=>rangeOverviewState(metrics(),ranges,checkedQuality);
+ let alignId=null,alignUntil=0;
+ function align(){
+  if(!alignId||Date.now()>alignUntil){alignId=null;return;}
+  document.getElementById('metric-'+alignId)?.scrollIntoView({block:'start',behavior:'instant'});
+ }
  function jump(){
   const id=/^#(?:metric-|stock-)(tqqq|soxl)$/i.exec(location.hash)?.[1]?.toLowerCase();if(!id)return;
-  const el=document.getElementById('metric-'+id);if(el)requestAnimationFrame(()=>{el.scrollIntoView({block:'start',behavior:'instant'});el.focus({preventScroll:true});});
+  const el=document.getElementById('metric-'+id);if(!el)return;
+  // Safariは上の表示が後から増えても位置を補わないため、開いた直後の数秒は合わせ直す（操作したら止める）
+  alignId=id;alignUntil=Date.now()+6000;
+  requestAnimationFrame(()=>{el.scrollIntoView({block:'start',behavior:'instant'});el.focus({preventScroll:true});});
  }
+ for(const type of ['wheel','touchstart','pointerdown','keydown'])addEventListener(type,()=>{alignId=null;},{passive:true});
+ if('ResizeObserver' in window)new ResizeObserver(()=>{if(alignId)requestAnimationFrame(align);}).observe(document.body);
+ addEventListener('scroll',()=>{if(alignId)requestAnimationFrame(align);},{passive:true});
  let jumpPending=!!location.hash;
  function render(){
   const reading=scrollY>0?[...host.querySelectorAll('.fund-card')].find(el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}):null;
