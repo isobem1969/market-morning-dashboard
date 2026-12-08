@@ -390,7 +390,7 @@ def soxl_history():
     return leveraged_etf_history('SOXL')
 
 ADAPTERS = {
-    'usd': lambda: yahoo('JPY=X'), 'vix': cboe, 'fear': cnn, 'vi': nikkei,
+    'usd': lambda: yahoo('USDJPY=X'), 'vix': cboe, 'fear': cnn, 'vi': nikkei,
     'brent': lambda: yahoo('BZ=F'),
     'sox': lambda: parse_fund_csv(fetch('https://www.nam.co.jp/fundinfo/data/csv.php?fund_code=122309', 'cp932'), 'sox'),
     'fang': lambda: parse_fund_csv(fetch('https://www.daiwa-am.co.jp/funds/detail/csv_out.php?code=3346&type=1', 'cp932'), 'fang'),
