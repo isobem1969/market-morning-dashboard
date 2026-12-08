@@ -14,6 +14,7 @@ FUNDS = {
 EXTRA_FUNDS = {
     'sp500_slim': ('eMAXIS Slim 米国株式（S&P500）', 'm00355320'),
     'allcountry_slim': ('eMAXIS Slim 全世界株式（オルカン）', 'm00355920'),
+    'nikkei_slim': ('eMAXIS Slim 国内株式（日経平均）', 'm00355820'),
 }
 
 def comparison_points(points, name, source_url, source_label):
