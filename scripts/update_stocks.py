@@ -220,6 +220,8 @@ def price_observation(daily, intraday, now, timezone=NY):
     return {'value': value, 'asOf': dt.datetime.fromtimestamp(stamp, UTC).isoformat(),
             'sessionDate': dt.datetime.fromtimestamp(stamp, timezone).date().isoformat(),
             'kind': kind, 'marketOpen': active,
+            # Delayed quotes can still show the previous close just after the open; staleness counts from here.
+            'sessionStart': dt.datetime.fromtimestamp(period['start'], UTC).isoformat(),
             'change': value - previous if previous is not None else None,
             'changePct': (value / previous - 1) * 100 if previous else None}
 
