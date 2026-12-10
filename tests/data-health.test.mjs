@@ -20,6 +20,12 @@ test('an in-session NASDAQ100 price is judged by its quote time, not by its trad
  p.quoteTime=new Date(now-60*60000).toISOString();
  assert.ok(dataHealth(data,calendar,now).issues.some(i=>i.label==='NASDAQ100'&&i.reason.includes('45分')));
 });
+test('just after the open, a delayed quote still at the previous close counts from the open',()=>{
+ const data=fixture(),p=data.japan.stocks[0].price;Object.assign(p,{marketOpen:true,asOf:new Date(now-18*3600000).toISOString(),sessionDate:day,sessionStart:new Date(now-20*60000).toISOString()});
+ assert.ok(!dataHealth(data,calendar,now).issues.some(i=>i.reason.includes('45分')));
+ p.sessionStart=new Date(now-50*60000).toISOString();
+ assert.ok(dataHealth(data,calendar,now).issues.some(i=>i.reason.includes('45分')));
+});
 test('an HTTP-success snapshot with a failed field is red, even if its page rendered',()=>{
  const data=fixture(),m=data.market.metrics.find(m=>m.id==='fang');m.status='error';m.error='403 Forbidden';
  const state=dataHealth(data,calendar,now);assert.equal(state.kind,'error');assert.ok(state.issues.some(i=>i.label==='fang'&&i.reason.includes('403')));assert.match(healthMarkup(state),/fang/);
