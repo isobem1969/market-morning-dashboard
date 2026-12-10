@@ -28,7 +28,7 @@ export function dataHealth(snapshots,calendar,now=Date.now(),states={}){
   if(!iso(r.lastSuccess)||Date.parse(r.lastSuccess)>now+60000)reasons.push('取得日時が未確認です');
   else if(now-Date.parse(r.lastSuccess)>30*3600000)reasons.push('30時間以上、取得成功を確認できていません');
   if(feed&&expected){const day=r.sessionDate||date(r.asOf,r.timeZone||(['tqqq','soxl'].includes(r.id)?'America/New_York':'UTC'));if(!day||day<expected[feed])reasons.push('公表日 '+(day||'不明')+' ／ 必要な取引日 '+expected[feed]);}
-  if(r.marketOpen&&iso(r.asOf)&&now-Date.parse(r.asOf)>45*60000)reasons.push('取引中の価格が45分以上更新されていません');
+  if(r.marketOpen&&iso(r.asOf)&&now-Math.max(Date.parse(r.asOf),iso(r.sessionStart)?Date.parse(r.sessionStart):-Infinity)>45*60000)reasons.push('取引中の価格が45分以上更新されていません');
   reasons.push(...extra);
   if(reasons.length)add(page,label,item,[...new Set(reasons)].join(' · '),r,anchor);
  };
