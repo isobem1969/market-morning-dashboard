@@ -29,6 +29,7 @@ class JapanStockTests(unittest.TestCase):
         self.assertEqual(value['sessionDate'], '2026-11-18')
         self.assertEqual(value['change'], 4)
         self.assertTrue(value['marketOpen'])
+        self.assertEqual(value['sessionStart'], '2026-11-18T00:00:00+00:00')
 
     def test_session_dropped_from_daily_after_midnight_is_rebuilt_from_intraday(self):
         stamp = lambda s: int(dt.datetime.fromisoformat(s).timestamp())
