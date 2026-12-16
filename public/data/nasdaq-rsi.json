@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T20:46:48.031920+00:00",
+  "generatedAt": "2026-12-16T21:01:56.536678+00:00",
   "status": "ok",
   "error": null,
   "source": "Yahoo Finance / NASDAQ100 (^NDX)・TQQQ・SOXL",
@@ -23,10 +23,10 @@
   },
   "provisional": {
     "date": "2026-12-16",
-    "value": 26309.10546875,
+    "value": 26252.681640625,
     "week": "2026-12-14",
     "confirmedAt": "2026-12-18T21:00:00+00:00",
-    "rsi": 41.71638668224126
+    "rsi": 41.4944322807052
   },
   "history": [
     {
@@ -4054,14 +4054,14 @@
   },
   "prices": {
     "ndx": {
-      "value": 26309.105,
+      "value": 26252.681640625,
       "previous": 25728.48046875,
       "asOf": "2026-12-16",
-      "quoteTime": "2026-12-16T20:46:46+00:00",
-      "marketOpen": true,
+      "quoteTime": null,
+      "marketOpen": false,
       "peak": 31224.470703125,
-      "ratio": 84.25796949495428,
-      "drawdown": -15.742030505045712,
+      "ratio": 84.07726712240982,
+      "drawdown": -15.922732877590185,
       "historyStart": "1985-10-01",
       "peakLabel": "取得期間の最高終値（分割調整済み）",
       "closeHistory": [
@@ -7263,19 +7263,19 @@
         },
         {
           "date": "2026-12-16",
-          "value": 26309.105
+          "value": 26252.681640625
         }
       ]
     },
     "tqqq": {
-      "value": 45.8,
+      "value": 45.45000076293945,
       "previous": 42.939998626708984,
       "asOf": "2026-12-16",
-      "quoteTime": "2026-12-16T20:46:46+00:00",
-      "marketOpen": true,
+      "quoteTime": null,
+      "marketOpen": false,
       "peak": 87.22000122070312,
-      "ratio": 52.51089126232276,
-      "drawdown": -47.48910873767724,
+      "ratio": 52.10960803351965,
+      "drawdown": -47.89039196648035,
       "historyStart": "2010-02-11",
       "peakLabel": "取得期間の最高終値（分割調整済み）",
       "closeHistory": [
@@ -10477,19 +10477,19 @@
         },
         {
           "date": "2026-12-16",
-          "value": 45.8
+          "value": 45.45000076293945
         }
       ]
     },
     "soxl": {
-      "value": 36.685,
+      "value": 35.974998474121094,
       "previous": 30.139999389648438,
       "asOf": "2026-12-16",
-      "quoteTime": "2026-12-16T20:46:47+00:00",
-      "marketOpen": true,
+      "quoteTime": null,
+      "marketOpen": false,
       "peak": 300.7699890136719,
-      "ratio": 12.197028074610342,
-      "drawdown": -87.80297192538966,
+      "ratio": 11.960966781325315,
+      "drawdown": -88.03903321867469,
       "historyStart": "2010-03-11",
       "peakLabel": "取得期間の最高終値（分割調整済み）",
       "closeHistory": [
@@ -13691,7 +13691,7 @@
         },
         {
           "date": "2026-12-16",
-          "value": 36.685
+          "value": 35.974998474121094
         }
       ]
     }
