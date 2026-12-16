@@ -57,8 +57,27 @@ function graph(m,period){
  return '<div class="fund-legend"><span class="nav-line">'+priceLabel+' <strong>'+fmt(last.value)+'</strong></span><span class="ma25-line">25日線 <strong>'+fmt(last.ma25)+'</strong></span><span class="ma75-line">75日線 <strong>'+fmt(last.ma75)+'</strong></span></div><div class="fund-chart-wrap"><svg class="fund-chart" data-fund-chart="'+m.id+'" viewBox="0 0 720 300" role="img" aria-label="'+esc(FUND_META[m.id].name)+'の'+priceLabel+'と25・75日移動平均"><defs><linearGradient id="fund-fill-'+m.id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15536b" stop-opacity=".3"/><stop offset="1" stop-color="#15536b" stop-opacity=".02"/></linearGradient></defs>'+grid+area+'<path d="'+line+'" fill="none" stroke="#15536b" stroke-width="2.4"/><path data-ma="25" d="'+path('ma25')+'" fill="none" stroke="#ee303b" stroke-width="2.6"/><path data-ma="75" d="'+path('ma75')+'" fill="none" stroke="#3168ff" stroke-width="2.6"/><circle cx="'+x(pts.length-1)+'" cy="'+y(last.value)+'" r="4" fill="#15536b"/>'+labels+'</svg></div><div class="fund-chart-footer"><span>'+pts[0].date.replaceAll('-','/')+'〜'+last.date.replaceAll('-','/')+' · '+pts.length+'公表日</span><span>最低 <strong>'+fmt(min)+unit+'</strong> ／ 最高 <strong>'+fmt(max)+unit+'</strong></span></div><p class="fund-hover">グラフに触れると'+priceLabel+'・移動平均を表示</p><p class="fund-chart-note">'+(period==='1d'?'1日は最新公表日の1点です。日中の値動きはありません。':'取得済みの公表値だけを表示。選択期間より履歴が短い場合は、取得できた範囲だけを表示します。')+'25・75日線は25・75営業日の'+priceLabel+'の単純平均。日数不足は表示しません。休場日の値は追加しません。</p>';
 }
 
+/* Fund headings: series/provider in green, the index in red at one size for every fund. */
+const FUND_TITLES={
+ nikkei_slim:{index:'日経平均',sub:['eMAXIS Slim','国内株式']},
+ fang:{brand:'iFreeNEXT',index:'FANG＋'},
+ nasdaq:{brand:'SBI',index:'NASDAQ100'},
+ nasdaq_ifree:{brand:'iFreeNEXT',index:'NASDAQ100'},
+ sp500_slim:{index:'S&P500',sub:['eMAXIS Slim','米国株式']},
+ allcountry_slim:{index:'オルカン',sub:['eMAXIS Slim','全世界株式']},
+ schd:{brand:'SBI',index:'SCHD',notes:['（年4回決算型）']},
+ sbi_v_highdiv:{brand:'SBI',index:'VYM',notes:['米国高配当株式インデックス・ファンド','（年4回決算型）']},
+ sox:{brand:'ニッセイ',index:'SOX'},
+ au_nasdaq_leverage:{top:'auAM レバレッジ',index:'NASDAQ100',notes:['為替ヘッジ無し']},
+ au_nasdaq_triple:{top:'auAM トリプル',index:'NASDAQ100',notes:['為替ヘッジ無し']}
+};
 /* Keep the index/ticker prominent while retaining each fund's full name. */
 export function fundTitle(id){
+ const t=FUND_TITLES[id];
+ if(t)return '<span class="fund-title-v2">'+(t.top?'<span class="t-line t-brand">'+esc(t.top)+'</span>':'')+
+  '<span class="t-line">'+(t.brand?'<span class="t-brand">'+esc(t.brand)+' </span>':'')+'<span class="t-index">'+esc(t.index)+'</span></span>'+
+  (t.sub?'<span class="t-note"><span class="t-brand">'+esc(t.sub[0])+' </span>'+esc(t.sub[1])+'</span>':'')+
+  (t.notes?'<span class="t-note">'+t.notes.map(esc).join('<br>')+'</span>':'')+'</span>';
  const stacked={
   au_nasdaq_leverage:['auAMレバレッジNASDAQ100','為替ヘッジ無し'],
   au_nasdaq_triple:['auAMトリプル・NASDAQ100','為替ヘッジ無し'],
