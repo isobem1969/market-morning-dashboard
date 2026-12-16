@@ -60,3 +60,14 @@ body>main>.morning-pages .page-tab-label>span{display:inline-block;max-width:100
 
 /* Keep long page names on one line at tablet widths. */
 @media(min-width:651px) and (max-width:800px){body>main>header.unified-header h1{font-size:34px}}
+
+/* Raised page buttons (option B): light top to darker bottom, with the label centred in the visible face. */
+body>main>.morning-pages a{position:relative;background:linear-gradient(#ffffff,#e9eef3);border:1px solid #c3ced8;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.06),0 2px 5px rgba(20,40,60,.18)}
+body>main>.morning-pages a[aria-current=page]{background:linear-gradient(#2f86ec,#0752b0);border-color:#0645a0;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(9,97,206,.35)}
+/* Kanji and capitals sit high in their line box; 2px down puts them in the middle of the button face. */
+body>main>.morning-pages .page-tab-label{position:relative;top:2px}
+body>main>.morning-pages .page-tab-label>.rsi-one{position:absolute;left:50%;top:-2px;width:max-content;max-width:none;white-space:nowrap;overflow-wrap:normal;transform:translate(-50%,-50%)}
+/* Where the button is too narrow for it, the RSI label is narrowed to stay on one line. */
+body>main>.morning-pages a[href*="nasdaq-rsi"]{container-type:inline-size}
+@container (max-width:240px){body>main>.morning-pages .page-tab-label>.rsi-one{transform:translate(-50%,-50%) scaleX(.8)}}
+@container (max-width:170px){body>main>.morning-pages .page-tab-label>.rsi-one{font-size:.9em}}
