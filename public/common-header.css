@@ -71,3 +71,26 @@ body>main>.morning-pages .page-tab-label>.rsi-one{position:absolute;left:50%;top
 body>main>.morning-pages a[href*="nasdaq-rsi"]{container-type:inline-size}
 @container (max-width:240px){body>main>.morning-pages .page-tab-label>.rsi-one{transform:translate(-50%,-50%) scaleX(.8)}}
 @container (max-width:170px){body>main>.morning-pages .page-tab-label>.rsi-one{font-size:.9em}}
+
+/* One title rule for every panel on all six pages: the name in red at one size per screen width,
+   series or formal names in green, and the code / market / currency line in blue. */
+:root{--panel-title:46px;--title-red:#f20d2f;--title-green:#138a3e;--title-blue:#005bff}
+@media(max-width:800px){:root{--panel-title:42px}}
+@media(max-width:650px){:root{--panel-title:34px}}
+@media(max-width:385px){:root{--panel-title:32px}}
+@media(max-width:360px){:root{--panel-title:29px}}
+body>main :is(.card-title,.stock-tile h2,.index-panel>div>h2,.index-panel h2,.price-title h2){font-size:var(--panel-title)!important;line-height:1.2!important;font-weight:850!important;letter-spacing:-.5px!important;color:var(--title-red)!important}
+body>main .price-title h2 a,body>main .price-title h2 a>span{color:var(--title-red)!important;text-decoration:none}
+body>main .price-title h2 small{color:var(--title-green)!important;font-weight:650}
+body>main .card-title .indicator-title-main{color:inherit}
+body>main .card-title .title-detail{color:var(--title-green)!important;font-weight:650!important}
+body>main .fund-heading h3 .fund-title-v2{font-size:var(--panel-title)!important}
+body>main .stock-tile .ticker{color:var(--title-blue)!important;font-size:16px!important;font-weight:800!important;letter-spacing:.4px!important}
+/* Titles break only where a name allows it (see titleBreaks), so no word is split. */
+body>main :is(.card-title,.stock-tile h2,.index-panel h2,.price-title h2){word-break:keep-all;overflow-wrap:anywhere}
+/* RSI price panels are narrow: give the title the full width and keep the name on one line, with the arrow after the link text. */
+body>main .price-title{flex-wrap:wrap}
+body>main .price-title h2{flex:1 1 100%}
+body>main .price-title h2 a>span{white-space:nowrap}
+body>main .price-title h2 a>span>[aria-hidden]{display:none}
+body>main .price-title h2 small::after{content:' →'}
