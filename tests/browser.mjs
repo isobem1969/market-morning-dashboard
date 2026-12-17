@@ -21,8 +21,8 @@ try {
     await page.goto('http://127.0.0.1:8765');
     await page.waitForSelector('.card');
     assert.equal(await page.locator('.card').count(),5);
-    const halfCards=await page.locator('.large-market-card').evaluateAll(cards=>cards.map(c=>{const r=c.getBoundingClientRect();return {width:r.width,top:r.top,left:r.left,titleSize:getComputedStyle(c.querySelector('.card-title')).fontSize,valueSize:getComputedStyle(c.querySelector('.value')).fontSize}}));
-    assert.equal(halfCards.length,2);assert.equal(halfCards[0].titleSize,halfCards[0].valueSize);
+    const halfCards=await page.locator('.large-market-card').evaluateAll(cards=>cards.map(c=>{const r=c.getBoundingClientRect();return {width:r.width,top:r.top,left:r.left,titleSize:getComputedStyle(c.querySelector('.card-title')).fontSize,valueSize:getComputedStyle(c.querySelector('.value')).fontSize,panelTitle:getComputedStyle(document.documentElement).getPropertyValue('--panel-title').trim()}}));
+    assert.equal(halfCards.length,2);assert.equal(halfCards[0].titleSize,halfCards[0].panelTitle,'panel titles use the shared title size on every page');
     for(const id of ['usd','brent']){
       const tile=page.locator(`[data-metric="${id}"]`);
       for(const period of ['1w','1m','6m','1y','2y']){
