@@ -69,7 +69,9 @@ const FUND_TITLES={
  sbi_v_highdiv:{brand:'SBI',index:'VYM',notes:['米国高配当株式インデックス・ファンド','（年4回決算型）']},
  sox:{brand:'ニッセイ',index:'SOX'},
  au_nasdaq_leverage:{top:'auAM レバレッジ',index:'NASDAQ100',notes:['為替ヘッジ無し']},
- au_nasdaq_triple:{top:'auAM トリプル',index:'NASDAQ100',notes:['為替ヘッジ無し']}
+ au_nasdaq_triple:{top:'auAM トリプル',index:'NASDAQ100',notes:['為替ヘッジ無し']},
+ tqqq:{index:'TQQQ',sub:['プロシェアーズ','ウルトラプロQQQ']},
+ soxl:{index:'SOXL',sub:['Direxion','デイリー半導体株ブル3倍ETF']}
 };
 /* Keep the index/ticker prominent while retaining each fund's full name. */
 export function fundTitle(id){
