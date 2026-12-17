@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T21:03:46.502842+00:00",
+  "generatedAt": "2026-12-17T21:16:40.097876+00:00",
   "status": "ok",
   "error": null,
   "source": "Yahoo Finance / NASDAQ100 (^NDX)・TQQQ・SOXL",
@@ -10482,14 +10482,14 @@
       ]
     },
     "soxl": {
-      "value": 45.5099983215332,
+      "value": 45.099998474121094,
       "previous": 35.959999084472656,
       "asOf": "2026-12-17",
       "quoteTime": null,
       "marketOpen": false,
       "peak": 300.7699890136719,
-      "ratio": 15.131163342052883,
-      "drawdown": -84.86883665794711,
+      "ratio": 14.994846600892423,
+      "drawdown": -85.00515339910758,
       "historyStart": "2010-03-11",
       "peakLabel": "取得期間の最高終値（分割調整済み）",
       "closeHistory": [
@@ -13691,7 +13691,7 @@
         },
         {
           "date": "2026-12-17",
-          "value": 45.5099983215332
+          "value": 45.099998474121094
         }
       ]
     }
