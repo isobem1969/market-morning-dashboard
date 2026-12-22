@@ -11,16 +11,16 @@ trap 'rm -rf "$WORK"' EXIT
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true)"
 if [ -n "$HERE" ] && [ -f "$HERE/MarketMorningMac.swift" ]; then
-  cp "$HERE/MarketMorningMac.swift" "$WORK/main.swift"
+  cp "$HERE/MarketMorningMac.swift" "$WORK/app.swift"
   if [ -f "$HERE/../public/icon-512.png" ]; then cp "$HERE/../public/icon-512.png" "$WORK/icon.png"; fi
 fi
-[ -f "$WORK/main.swift" ] || curl -fsSL "$RAW/mac/MarketMorningMac.swift" -o "$WORK/main.swift"
+[ -f "$WORK/app.swift" ] || curl -fsSL "$RAW/mac/MarketMorningMac.swift" -o "$WORK/app.swift"
 [ -f "$WORK/icon.png" ] || curl -fsSL "$RAW/public/icon-512.png" -o "$WORK/icon.png"
 
 APP="$WORK/$NAME.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 echo "1/4 プログラムを組み立てています…"
-swiftc -O -o "$APP/Contents/MacOS/MarketMorningMac" "$WORK/main.swift" -framework Cocoa -framework WebKit
+swiftc -O -parse-as-library -swift-version 5 -o "$APP/Contents/MacOS/MarketMorningMac" "$WORK/app.swift" -framework Cocoa -framework WebKit
 
 echo "2/4 アイコンを作っています…"
 SET="$WORK/AppIcon.iconset"; mkdir "$SET"
