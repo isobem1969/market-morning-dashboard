@@ -31,7 +31,7 @@ try{
    assert.equal(result.links.find(x=>x.current==='page').text,item.label);
    for(const link of result.links){
     const label=`${engine} ${item.key} ${width} ${link.text}`;
-    assert.ok(link.font>=(width<=360?13:width<=650?15:width<=740?13:width<=1000?15:18),label+' font too small');
+    assert.ok(link.font>=(width<=360?17:width<=650?20:width<=700?19:width<=1000?22:24),label+' font too small');
     assert.ok(!link.overflow&&link.textFits&&link.inViewport,label+' clipped text '+JSON.stringify(link));
    }
    const geometry=result.links.map(({box,font})=>({box,font}));
@@ -45,7 +45,7 @@ try{
   console.log('SIX_PAGE_NAV_READABLE',engine,width);
  }
  // Resize the same loaded page through both iPad orientations without reloading.
- for(const [width,expectedFont] of [[744,15],[1133,18],[744,15]]){
+ for(const [width,expectedFont] of [[744,22],[1133,24],[744,22]]){
   await page.setViewportSize({width,height:width===744?1133:744});
   assert.equal(await page.locator('.morning-pages a').first().evaluate(a=>parseFloat(getComputedStyle(a).fontSize)),expectedFont);
  }
