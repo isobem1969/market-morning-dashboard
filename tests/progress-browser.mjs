@@ -30,8 +30,8 @@ try{
   await page.screenshot({path:'screenshots/navigation-progress-compact-'+engine+'-'+label+'.png'});
   await page.locator('.ready-alert-details>summary').click();
   const layout=await page.evaluate(()=>{
-   const panel=document.querySelector('#page-ready-alert').getBoundingClientRect(),nav=document.querySelector('.morning-pages').getBoundingClientRect();
-   return {left:panel.left,right:panel.right,navLeft:nav.left,navRight:nav.right,overflow:document.querySelector('#page-ready-alert').scrollWidth>document.querySelector('#page-ready-alert').clientWidth,columns:getComputedStyle(document.querySelector('.ready-alert-pages')).gridTemplateColumns.split(' ').length,cards:[...document.querySelectorAll('.ready-page')].map(c=>({left:c.getBoundingClientRect().left,right:c.getBoundingClientRect().right,overflow:c.scrollWidth>c.clientWidth}))};
+   const panel=document.querySelector('#page-ready-alert').getBoundingClientRect(),header=document.querySelector('header.unified-header').getBoundingClientRect();
+   return {left:panel.left,right:panel.right,navLeft:header.left,navRight:header.right,overflow:document.querySelector('#page-ready-alert').scrollWidth>document.querySelector('#page-ready-alert').clientWidth,columns:getComputedStyle(document.querySelector('.ready-alert-pages')).gridTemplateColumns.split(' ').length,cards:[...document.querySelectorAll('.ready-page')].map(c=>({left:c.getBoundingClientRect().left,right:c.getBoundingClientRect().right,overflow:c.scrollWidth>c.clientWidth}))};
   });
   assert.ok(Math.abs(layout.left-layout.navLeft)<=2&&Math.abs(layout.right-layout.navRight)<=2,label+' full width');
   assert.equal(layout.overflow,false,label+' panel overflow');
