@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T21:01:07.938843+00:00",
+  "generatedAt": "2026-12-30T21:15:49.619277+00:00",
   "metrics": [
     {
-      "value": 162.384,
-      "asOf": "2026-12-30T21:01:07+00:00",
+      "value": 162.37,
+      "asOf": "2026-12-30T21:15:47+00:00",
       "kind": "市場値（遅延の可能性）",
-      "change": -0.19899255371095137,
-      "changePct": -0.12239444642108133,
+      "change": -0.21299255371093295,
+      "changePct": -0.13100543320394564,
       "history": [
         {
           "date": "2024-10-07",
@@ -2379,13 +2379,13 @@
         },
         {
           "date": "2026-12-30",
-          "value": 162.384
+          "value": 162.37
         }
       ],
       "timeZone": "Europe/London",
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "usd",
       "name": "ドル円",
@@ -4022,8 +4022,8 @@
         }
       ],
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "vix",
       "name": "VIX 恐怖指数",
@@ -4400,8 +4400,8 @@
       "source": "Fear & Greed Graph（外部配信）",
       "sourceUrl": "https://fearandgreedgraph.com/data",
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "fear",
       "name": "Fear & Greed",
@@ -4776,8 +4776,8 @@
         }
       ],
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "vi",
       "name": "日経VI",
@@ -7099,8 +7099,8 @@
       ],
       "timeZone": "America/New_York",
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "brent",
       "name": "ブレント原油",
@@ -10339,8 +10339,8 @@
         }
       ],
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "sox",
       "name": "ニッセイ SOX",
@@ -13584,8 +13584,8 @@
         }
       ],
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "fang",
       "name": "iFreeNEXT FANG+",
@@ -14209,19 +14209,12 @@
       ],
       "peak": 10598.0,
       "peakLabel": "取得した設定来データの最高値",
-      "historyStart": "2026-05-21",
-      "source": "SBI証券・公表基準価額CSV",
-      "sourceUrl": "https://site0.sbisec.co.jp/marble/fund/history/standardprice.do?fund_sec_code=89311265",
+      "source": "SBI運用会社案内・Wealth Advisor",
+      "sourceUrl": "https://apl.wealthadvisor.jp/webasp/sbi_am/pc/basic/sa_2026052101.html",
       "sourceAttempts": [
         {
           "name": "SBI運用会社案内・Wealth Advisor",
           "url": "https://apl.wealthadvisor.jp/webasp/sbi_am/pc/basic/sa_2026052101.html",
-          "status": "error",
-          "error": "URLError: <urlopen error timed out>"
-        },
-        {
-          "name": "SBI証券・公表基準価額CSV",
-          "url": "https://site0.sbisec.co.jp/marble/fund/history/standardprice.do?fund_sec_code=89311265",
           "status": "ok",
           "asOf": "2026-12-30"
         }
@@ -14237,8 +14230,8 @@
         }
       ],
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "nasdaq",
       "name": "SBI NASDAQ100",
@@ -17482,8 +17475,8 @@
         }
       ],
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "nasdaq_ifree",
       "name": "iFreeNEXT NASDAQ100",
@@ -20720,8 +20713,8 @@
         }
       ],
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "sp500_slim",
       "name": "eMAXIS Slim 米国株式（S&P500）",
@@ -23958,8 +23951,8 @@
         }
       ],
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "allcountry_slim",
       "name": "eMAXIS Slim 全世界株式（オルカン）",
@@ -27196,8 +27189,8 @@
         }
       ],
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "nikkei_slim",
       "name": "eMAXIS Slim 国内株式（日経平均）",
@@ -30086,8 +30079,8 @@
         }
       ],
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "sbi_v_highdiv",
       "name": "SBI・V・米国高配当株式インデックス・ファンド（年4回決算型）",
@@ -32092,8 +32085,8 @@
         }
       ],
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "schd",
       "name": "SBI・SCHD（年4回決算型）",
@@ -34500,8 +34493,8 @@
       ],
       "historyNote": "設定日 2024-07-26 ／ 取得済み期間 2024-07-26〜2026-12-30。基準価額（1万口あたり）で計算。分配金再投資・受取分配金込みの損益ではありません。",
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "au_nasdaq_leverage",
       "name": "auAMレバレッジNASDAQ100為替ヘッジ無し",
@@ -34752,8 +34745,8 @@
       ],
       "historyNote": "設定日 2026-10-15 ／ 取得済み期間 2026-10-15〜2026-12-30。基準価額（1万口あたり）で計算。分配金再投資・受取分配金込みの損益ではありません。",
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "au_nasdaq_triple",
       "name": "auAMトリプル・NASDAQ100為替ヘッジ無し",
@@ -37972,8 +37965,8 @@
       "timeZone": "America/New_York",
       "historyNote": "TQQQはNASDAQ100の日次騰落率の3倍を目標とする米国ETFです。長期間の騰落率が3倍になるわけではありません。価格・下落率は米ドル建てで、分配金再投資・為替変動は含みません。",
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "tqqq",
       "name": "TQQQ / プロシェアーズ・ウルトラプロQQQ",
@@ -37982,11 +37975,11 @@
       "sourceUrl": "https://finance.yahoo.com/quote/TQQQ/"
     },
     {
-      "value": 35.37379837036133,
-      "asOf": "2026-12-30T20:59:59+00:00",
+      "value": 35.41999816894531,
+      "asOf": "2026-12-30T21:00:00+00:00",
       "kind": "米国通常取引・日次株価（分割調整済み）",
-      "change": -1.826202392578125,
-      "changePct": -4.909146115925567,
+      "change": -1.7800025939941406,
+      "changePct": -4.784953111526469,
       "history": [
         {
           "date": "2023-10-23",
@@ -41186,7 +41179,7 @@
         },
         {
           "date": "2026-12-30",
-          "value": 35.37379837036133
+          "value": 35.41999816894531
         }
       ],
       "peak": 300.7699890136719,
@@ -41194,8 +41187,8 @@
       "timeZone": "America/New_York",
       "historyNote": "SOXLは半導体株指数の日次騰落率の3倍を目標とする米国ETFです。長期間の騰落率が3倍になるわけではありません。価格・下落率は米ドル建てで、分配金再投資・為替変動は含みません。",
       "status": "ok",
-      "lastSuccess": "2026-12-30T21:01:07.938843+00:00",
-      "attemptedAt": "2026-12-30T21:01:07.938843+00:00",
+      "lastSuccess": "2026-12-30T21:15:49.619277+00:00",
+      "attemptedAt": "2026-12-30T21:15:49.619277+00:00",
       "error": null,
       "id": "soxl",
       "name": "SOXL / Direxion デイリー半導体株ブル3倍ETF",
